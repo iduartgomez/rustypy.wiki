@@ -1,3 +1,5 @@
+## Calling Python from Rust
+
 You can use the **typing** Python module to compose complex types from primitive
 types. This are the primitive types conversions:
 
@@ -16,10 +18,10 @@ list        |  Vec
 dict        |  HashMap
 tuple       |  tuple
 
-Any other type will be extracted as a PyObject and left for the client to
+Any other type will be extracted as a PyObject and left to the client to
 manage. You can leverage this to use generics.
 
-And a couple examples of complex types in Python:
+A couple examples of complex types in Python:
 ```
 import typing
 
@@ -40,7 +42,7 @@ T = typing.TypeVar('A', int, str)
 def generic(g_arg: T) -> T:
     """
     Use in Rust:
-      let arg: PyLong = 0.to_py_object(py);
+        let arg: PyLong = 0.to_py_object(py);
     	let answ = basics.generic1(py, arg.into_object());
     	assert_eq!(0, answ.extract::<c_long>(py).unwrap());"""
 
@@ -49,6 +51,6 @@ def generic(g_arg: T) -> T:
     return g_arg
 ```
 
-Remember that the official CPython implementaion does not have static type
-checking by default, but the type annotations are used to infeer the equivalent
+Remember that the official CPython implementation does not have static type
+checking, but the type annotations are used to infer the equivalent
 types returned in Rust.
