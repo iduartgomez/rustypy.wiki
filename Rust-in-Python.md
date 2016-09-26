@@ -55,6 +55,7 @@ assert x == 2
 ```
 will fail, as the variable x still is 1 even if the value in the memory address that is passed to Rust changes. This because x still is pointing somewhere else (and what is passed to Rust is 'assigned' to some other variable). In a nutshell, you can't get around COPY in Python.
 
+## Working with complex types
 In the case of complex return types which can contain other types inside (like PyTuple) you MUST add a return type in python so the return data can be inferred. You do this by setting the restype attribute of your function. For example, in Rust we declare:
 ```
 #[no_mangle]
