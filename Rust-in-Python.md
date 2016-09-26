@@ -43,7 +43,7 @@ result, refs = lib_binds.python_bind_ref_int(1, return_ref=True)
 assert refs[0] == 2
 assert not result
 ```
-All the type conversions are automatically handled by rustypy. 
+All the type conversions in Python are automatically handled by rustypy.
 
 You will notice that the function `python_bind_ref_int` does not return any type, as you would expect from the declaration in Rust, but you can work with references (this is handful in some cases, like if you want more control over a complex data structure or pass it to different consumers in Rust). All functions accept an optional keyword argument (return_ref), in case is set to True the function call will dereference the data in the memory address initially passed to the function (in this case corresponding to the first argument of the function call).
 
@@ -54,3 +54,29 @@ result, refs = lib_binds.python_bind_ref_int(x, return_ref=True)
 assert x == 2
 ```
 will fail, as the variable x still is 1 even if the value in the memory address that is passed to Rust changes. This because x still is pointing somewhere else (and what is passed to Rust is 'assigned' to some other variable). In a nutshell, you can't get around COPY in Python.
+
+In the case of complex return types which can contain other types inside (like PyTuple) you MUST add a return type in python so the return data can be inferred. You do this by setting the restype attribute of your function. For example, in Rust we declare:
+```
+#[no_mangle]
+pub extern "C" fn python_bind_tuple_mixed(e1: i32,
+                                          e2: *mut PyBool,
+                                          e3: f32,
+                                          e4: *mut PyString)
+                                          -> *mut PyTuple {
+    assert_eq!(unsafe { PyBool::from_ptr(e2) }, true);
+    let s = PyString::from(unsafe { PyString::from_ptr_into_string(e4) });
+    pytuple!(PyArg::I64(e1 as i64),
+             PyArg::PyBool(PyBool::from(false)),
+             PyArg::F32(e3),
+             PyArg::PyString(s))
+}
+```
+And then we call the function from Python:
+```
+import typing
+T = typing.Tuple[int, bool, Float, str]
+lib_binds.python_bind_tuple_mixed.restype = T
+return_val = self.bindings.python_bind_tuple_mixed(1, True, 2.5, "Some from Rust")
+assert return_val == (1, False, 2.5, "Some from Rust")
+```
+**restype** attribute must be compliant with the typing module or will fail to parse.
