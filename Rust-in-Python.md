@@ -1,1 +1,56 @@
-Not implemented yet.
+RustyPy requires Python 3.5 at least and works with the latest stable version of Rust. You can check the type conversions between Python and Rust at [Type conversions](https://github.com/iduartgomez/rustypy/wiki/Type-conversions) details.
+
+Any function which has the **python\_bind_** prefix in the target Rust library will be parsed in Python and bindings will be generated for them. The communication between Rust and Python is done through C (thanks to Rust FFI), hence there is no knowledge at Python level about 'modules' ore more complex features (like traits).
+
+Custom structures are yet not supported (TODO), as of now you can pass to Rust from Python most primitives and tuples of a single level of depth (ie. a tuple of this type: (int, str, float)). More complex types will be supported in the future (hopefully).
+
+On Python you generate the bindings through the 'bind_rs_crate_funcs' function which accepts two arguments:
+two valid path strings (as generated with the os.path module) which would be the entry point to the library crate (where Cargo.toml is located, which is required!), and the path the compiled library. Example:
+```
+from rustypy.rswrapper import bind_rs_crate_funcs
+
+source_path = "/home/user/workspace/rs_test_lib"
+compiled_lib = "/home/user/workspace/rs_test_lib/target/debug/libtest_lib.so"
+
+lib_binds = bind_rs_crate_funcs(source_path, compiled_lib)
+```
+This call will dynamically generate any necessary wrappings around the library extern functions.
+
+Following the example, in Rust we could have the following functions in our library (is recommendable that the user  gets familiar with [Rust FFI](https://doc.rust-lang.org/stable/book/ffi.html)):
+```
+#[macro_use]
+extern crate rustypy;
+
+use rustypy::{PyTuple, PyArg, PyString, PyBool};
+
+#[no_mangle]
+pub extern "C" fn python_bind_tuple(e1: i32, e2: i32) -> *mut PyTuple {
+    pytuple!(PyArg::I64(e1 as i64), PyArg::I64(e2 as i64))
+}
+
+#[no_mangle]
+pub extern "C" fn python_bind_ref_int(num: &mut u32) {
+    *num += 1;
+}
+```
+
+Then in Python we could call those functions the following way:
+```
+result = lib_binds.python_bind_tuple(10, 10)
+assert result == (10, 10) 
+
+result, refs = lib_binds.python_bind_ref_int(1, return_ref=True)
+assert refs[0] == 2
+assert not result
+```
+All the type conversions are automatically handled by rustypy. 
+
+You will notice that the function `python_bind_ref_int` does not return any type, as you would expect from the declaration in Rust, but you can work with references (this is handful in some cases, like if you want more control over a complex data structure or pass it to different consumers in Rust). All functions accept an optional keyword argument (return_ref), in case is set to True the function call will dereference the data in the memory address initially passed to the function (in this case corresponding to the first argument of the function call).
+
+Realize that this will NOT change the value of a variable as this is not the way python works (which is pass by assignment not pass by reference). For example:
+```
+x = 1
+result, refs = lib_binds.python_bind_ref_int(x, return_ref=True)
+assert x == 2
+```
+will fail, as the variable x still is 1 even if the value in the memory address that is passed to Rust changes. This because x still is pointing somewhere else (and what is passed to Rust is 'assigned' to some other variable). In a nutshell, you can't get around COPY in Python.
