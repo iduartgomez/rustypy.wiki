@@ -71,15 +71,15 @@ let gil = Python::acquire_gil();
 let py = gil.python();
 
 // setup the module manager
-let example_package = PyModules::new(py);
+let example_package = PyModules::new(&py);
 
 // call functions
-example_package.funcs.rust_bind_hello(py);
+example_package.funcs.rust_bind_hello();
 let num = 10;
-let result = example_package.funcs.add_one(py, num);
+let result = example_package.funcs.add_one(num);
 assert_eq!(11, result);
 let arg = String::from("Hello from Rust!");
-example_package.subdir.sub.print_something(py, arg);
+example_package.subdir.sub.print_something(arg);
 ```
 
 The module manager uses object notation to structure the subpackages and
