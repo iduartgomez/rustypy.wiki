@@ -81,13 +81,13 @@ bindings.my_binded_func.restype = Float
 bindings.my_binded_func.restype = Double
 ```
 
-(TODO: better document each custom Py<_> type)
-
 Container types supported:
 
 Python      |     Rust
 ------------|-------------
 tuple       |  PyTuple
+
+(TODO: better document each custom Py<_> type)
 
 ### PyTuple
 An analog of a Python tuple, will accept an undefined number of other supported types. You can build them in Rust using the **pytuple!** macro, ie:
