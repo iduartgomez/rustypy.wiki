@@ -1,4 +1,4 @@
-RustyPy requires Python 3.5 at least, and the functions that will be binded need to be type annotated. You can check the type conversions between Python and Rust at [type conversions](https://github.com/iduartgomez/rustypy/wiki/Type-conversions). RustyPy back-end in Python is formed by the (https://github.com/dgrunwald/rust-cpython)[Rust-CPython] library.
+RustyPy requires Python 3.5 at least, and the functions that will be binded need to be type annotated. You can check the type conversions between Python and Rust at [type conversions](https://github.com/iduartgomez/rustypy/wiki/Type-conversions). RustyPy back-end in Python is formed by the [Rust-CPython](https://github.com/dgrunwald/rust-cpython)library.
 
 Assume the following package structure:
 ```
