@@ -86,17 +86,3 @@ Container types supported:
 Python      |     Rust
 ------------|-------------
 tuple       |  PyTuple
-
-(TODO: better document each custom Py<_> type)
-
-### PyTuple
-An analog of a Python tuple, will accept an undefined number of other supported types. You can build them in Rust using the **pytuple!** macro, ie:
-`pytuple!(PyArg::I64(10), PyArg::F32(10.5)`
-
-You must pass the variety of the argument using the PyArg enum.
-
-### PyString
-An analog of a python String, you can create them from String or &str (or create an owned String from them).
-
-### PyBool
-Similar to PyString but for booleans, can use bitand, bitor operations and compare to standard Rust bool types.
