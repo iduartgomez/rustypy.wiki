@@ -1,4 +1,6 @@
-RustyPy requires Python 3.5 at least and works with the latest stable version of Rust. You can check the type conversions between Python and Rust at [Type conversions](https://github.com/iduartgomez/rustypy/wiki/Type-conversions) details.
+RustyPy requires Python 3.5 at least and works with the latest stable version of Rust. You can check the type conversions between Python and Rust at [type conversions](https://github.com/iduartgomez/rustypy/wiki/Type-conversions) details.
+
+Rust crate [documentation](https://iduartgomez.github.io/rustypy/).
 
 Any function which has the **python\_bind_** prefix in the target Rust library will be parsed in Python and bindings will be generated for them. The communication between Rust and Python is done through C (thanks to Rust FFI), hence there is no knowledge at Python level about 'modules' ore more complex features (like traits).
 
