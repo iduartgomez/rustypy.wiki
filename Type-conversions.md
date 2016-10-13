@@ -86,3 +86,6 @@ Container types supported:
 Python      |     Rust
 ------------|-------------
 tuple       |  PyTuple
+list        |  Vec
+
+Both tuples and lists can contain other supported containers. Examples on how to use them on Rust (unpacking incoming containers from Python) can be found either on the [Rust docs](https://iduartgomez.github.io/rustypy/doc/rustypy/index.html) or in the library tests.
