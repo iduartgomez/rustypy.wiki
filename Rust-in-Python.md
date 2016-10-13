@@ -2,7 +2,9 @@ RustyPy requires Python 3.5 at least and works with the latest stable version of
 
 Any function which has the **python\_bind_** prefix in the target Rust library will be parsed in Python and bindings will be generated for them. The communication between Rust and Python is done through C (thanks to Rust FFI), hence there is no knowledge at Python level about 'modules' ore more complex features (like traits).
 
-Custom structures are yet not supported (TODO), as of now you can pass to Rust from Python most primitives and tuples of a single level of depth (ie. a tuple of this type: (int, str, float)). More complex types will be supported in the future (hopefully).
+As of now you can pass to Rust from Python most primitives, lists and tuples (which contain either nested lists and tuples or primitives). TODO:
+- Dictionary analog (converts from/to HashMap).
+- Custom C structures maybe.
 
 On Python you generate the bindings through the 'bind_rs_crate_funcs' function which accepts two arguments:
 two valid path strings (as generated with the os.path module) which would be the entry point to the library crate (where Cargo.toml is located, which is required!), and the path the compiled library. Example:
@@ -53,7 +55,7 @@ x = 1
 result, refs = lib_binds.python_bind_ref_int(x, return_ref=True)
 assert x == 2
 ```
-will fail, as the variable x still is 1 even if the value in the memory address that is passed to Rust changes. This because x still is pointing somewhere else (and what is passed to Rust is 'assigned' to some other variable). In a nutshell, you can't get around COPY in Python.
+will fail, as the variable x still is 1 even if the value in the memory address that is passed to Rust changes. This is because x still is pointing somewhere else (and what is passed to Rust is 'assigned' to some other variable). In a nutshell, you can't get around copying in Python, or not this way.
 
 ## Working with complex types
 In the case of complex return types which can contain other types inside (like PyTuple) you MUST add a return type in python so the return data can be inferred. You do this by setting the restype attribute of your function. For example, in Rust we declare:
