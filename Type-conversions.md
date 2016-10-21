@@ -80,6 +80,7 @@ from rustypy.rswrapper import Double, Float
 bindings.my_binded_func.restype = Float
 bindings.my_binded_func.restype = Double
 ```
+Ints default to i64 when returned from Rust but you can use any type supported by PyArg (smaller integers will be casted as i64). (u64 will be added in the future)
 
 Container types supported:
 
@@ -87,9 +88,13 @@ Python      |     Rust
 ------------|-------------
 tuple       |  PyTuple
 list        |  PyList
+dict        |  HashMap
 
-Both tuples and lists can contain other supported containers. Examples on how to use them on Rust (unpacking incoming containers from Python) can be found either on the [Rust docs](https://iduartgomez.github.io/rustypy/doc/rustypy/index.html) or in the library tests.
+HashMap keys have several bounds (need to implement Hash and Eq traits), the supported types by rustypy can be found in the Rust crate [documentation](https://iduartgomez.github.io/rustypy/).
 
-PyTuples and PyList can be converted to native tuple and vec types using the corresponding macros:
+Container and map types can contain other supported containers/maps. Examples on how to use them on Rust (unpacking incoming containers from Python) can be found either on the [Rust docs](https://iduartgomez.github.io/rustypy/doc/rustypy/index.html) or in the library tests.
+
+For convenience container/map types can be converted to native Rust types using the corresponding macros:
 - [unpack_pylist!](https://iduartgomez.github.io/rustypy/doc/rustypy/macro.unpack_pylist!.html)
 - [unpack_pytuple!](https://iduartgomez.github.io/rustypy/doc/rustypy/macro.unpack_pytuple!.html)
+- [unpack_pydict!](https://iduartgomez.github.io/rustypy/doc/rustypy/macro.unpack_pydict!.html)
