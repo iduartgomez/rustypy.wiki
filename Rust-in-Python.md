@@ -2,9 +2,7 @@ RustyPy requires Python 3.5 at least and works with the latest stable version of
 
 Any function which has the **python\_bind_** prefix in the target Rust library will be parsed in Python and bindings will be generated for them. The communication between Rust and Python is done through C (thanks to Rust FFI), hence there is no knowledge at Python level about 'modules' ore more complex features (like traits).
 
-As of now you can pass to Rust from Python most primitives, lists and tuples (which contain either nested lists and tuples or primitives). TODO:
-- Dictionary analog (converts from/to HashMap).
-- Custom C structures maybe.
+As of now you can pass to Rust from Python most primitives, lists, dictionaries and tuples. The supported container types can contain inner containers.
 
 On Python you generate the bindings through the 'bind_rs_crate_funcs' function which accepts two arguments:
 two valid path strings (as generated with the os.path module) which would be the entry point to the library crate (where Cargo.toml is located, which is required!), and the path the compiled library. Example:
