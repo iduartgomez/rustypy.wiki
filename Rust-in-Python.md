@@ -81,3 +81,8 @@ return_val = self.bindings.python_bind_tuple_mixed(1, True, 2.5, "Some from Rust
 assert return_val == (1, False, 2.5, "Some from Rust")
 ```
 **restype** attribute must be compliant with the typing module or will fail to parse.
+
+# Safety concerns
+Because Python is not statically typed (or not by default) is ultimately the responsibility of the user to enforce type safety across the FFI boundary, just as it happens with normal Python usage. For example if you define that a function takes a string but pass an int undefined behavior or memory corruptions will happen, best case scenario is that the process will abort (depending on how and where the problem happens).
+
+A good practice is to wrap your functions and avoid any sort of duck typing when calling those functions. While expensive in some cases checking the types of what is being passed can be appropriate sometimes.
