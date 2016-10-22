@@ -36,13 +36,13 @@ def print_something(arg: str) -> None:
   print(str)
 ```
 
-Any function which has the **rust\_bind_** prefix or decorated by the
+Any function which has one of the specified prefixes (default is **rust\_bind_**) prefix or decorated by the
 **rust_bind** decorator will be parsed and a new file (rustypy\_pybind.rs)
 containing the bindings will be generated at the package root (in this case in **/example\_package/src/rustypy\_pybind.rs**).
 
 Then we call rustypy:
 ```
-$ rustypy -p python /example_package/src
+$ rustypy --prefixes my_func_prefix_ an_other_prefix -p python /example_package/src
 ```
 
 or
@@ -50,7 +50,7 @@ or
 ```
 $ cd example_package
 example_package$ pip install -e .
-example_package$ rustypy -p python example_package
+example_package$ rustypy --prefixes my_func_prefix_ an_other_prefix -p python example_package
 ```
 
 The second form installs our package in development mode, in this case we can
