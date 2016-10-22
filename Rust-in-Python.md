@@ -12,7 +12,9 @@ from rustypy.rswrapper import bind_rs_crate_funcs
 source_path = "/home/user/workspace/rs_test_lib"
 compiled_lib = "/home/user/workspace/rs_test_lib/target/debug/libtest_lib.so"
 
-lib_binds = bind_rs_crate_funcs(source_path, compiled_lib)
+# default prefix is "python_bind_"
+optional = ["my_bind_prefix_", "other_prefix_"]
+lib_binds = bind_rs_crate_funcs(source_path, compiled_lib, prefixes=optional)
 ```
 This call will dynamically generate any necessary wrappings around the library extern functions.
 
