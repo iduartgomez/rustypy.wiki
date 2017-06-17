@@ -90,7 +90,7 @@ list        |  PyList     |  rustypy.rswrapper.List
 dict        |  PyDict     |  rustypy.rswrapper.Dict
 tuple       |  PyTuple    |  rustypy.rswrapper.Tuple
 
-HashMap keys have several bounds (need to implement Hash and Eq traits), the supported types by rustypy can be found in the Rust crate [documentation](https://iduartgomez.github.io/rustypy/).
+PyDict keys have several bounds (need to implement Hash and Eq traits), the supported types as PyDict keys by rustypy can be found in the Rust crate [documentation](https://iduartgomez.github.io/rustypy/doc/rustypy/pytypes/pydict/enum.PyDictK.html).
 
 Container and map types can contain other supported containers/maps. Examples on how to use them on Rust (unpacking incoming containers from Python) can be found either on the [Rust docs](https://iduartgomez.github.io/rustypy/doc/rustypy/index.html) or in the library tests.
 
