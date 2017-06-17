@@ -1,22 +1,21 @@
 ## Calling Python from Rust
 
-You can use the **typing** Python module to compose complex types from primitive
-types. This are the primitive types conversions:
+You can use the provided type definitions in `rustypy.rswrapper` submodule to compose compounded types. This are the primitive types conversions:
 
-Python      |     Rust
-------------|-------------
-int         |  c_long
-float       |  c_double
-string      |  String
-bool        |  bool
+Python      |     Rust    |    Type Hint in Python
+------------|-------------|--------------------------
+int         |  c_long     |  int
+float       |  c_double   |  float, rustypy.rswrapper.Double
+string      |  String     |  str
+bool        |  bool       |  bool
 
 Container types supported:
 
-Python      |     Rust
-------------|-------------
-list        |  Vec
-dict        |  HashMap
-tuple       |  tuple
+Python      |     Rust    |    Type Hint in Python
+------------|-------------|--------------------------
+list        |  Vec        |  rustypy.rswrapper.List
+dict        |  HashMap    |  rustypy.rswrapper.Dict
+tuple       |  tuple      |  rustypy.rswrapper.Tuple
 
 Any other type will be extracted as a PyObject and left to the client to
 manage. You can leverage this to use generics.
@@ -24,9 +23,10 @@ manage. You can leverage this to use generics.
 A couple examples of complex types in Python:
 ```
 import typing
+from rustypy.rswrapper import Dict
 
 @rust_bind
-def dict(dict_arg: typing.Dict[str, int]) -> typing.Dict[str, int]:
+def dict(dict_arg: Dict[str, int]) -> Dict[str, int]:
     """
     Use in Rust:
       dict.insert(String::from("first_key"), 1);
@@ -68,8 +68,8 @@ Return types in Python from Rust:
 
 Python      |     Rust
 ------------|-------------
-int         |  i64
-float       |  f64
+int         |  i64, i32, i16, i8, u32, u16, u8
+float       |  f64, f32
 string      |  PyString
 bool        |  PyBool
 
@@ -80,7 +80,7 @@ from rustypy.rswrapper import Double, Float
 bindings.my_binded_func.restype = Float
 bindings.my_binded_func.restype = Double
 ```
-Ints default to i64 when returned from Rust but you can use any type supported by PyArg (smaller integers will be casted as i64). (u64 will be added in the future)
+Ints default to i64 when returned from Rust but you can use any type supported by [PyArg](https://iduartgomez.github.io/rustypy/doc/rustypy/pytypes/enum.PyArg.html) (smaller integers will be casted as i64). (u64 will be added in the future)
 
 Container types supported:
 
