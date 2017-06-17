@@ -76,8 +76,8 @@ pub extern "C" fn python_bind_tuple_mixed(e1: i32,
 ```
 And then we call the function from Python:
 ```
-import typing
-T = typing.Tuple[int, bool, Float, str]
+from rustypy.rswrapper import Tuple
+T = Tuple[int, bool, Float, str]
 lib_binds.python_bind_tuple_mixed.restype = T
 return_val = self.bindings.python_bind_tuple_mixed(1, True, 2.5, "Some from Rust")
 assert return_val == (1, False, 2.5, "Some from Rust")
