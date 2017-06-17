@@ -62,7 +62,7 @@ In order to facilitate working between Rust and Python there are a few data type
 #[macro_use]
 extern crate rustypy;
 
-use rustypy::{PyTuple, PyString, PyBool, PyArg};
+use rustypy::{PyTuple, PyString, PyBool, PyDict, PyArg};
 ```
 Return types in Python from Rust:
 
@@ -84,11 +84,11 @@ Ints default to i64 when returned from Rust but you can use any type supported b
 
 Container types supported:
 
-Python      |     Rust
-------------|-------------
-tuple       |  PyTuple
-list        |  PyList
-dict        |  HashMap
+Python      |     Rust    |    Type Hint in Python
+------------|-------------|--------------------------
+list        |  PyList     |  rustypy.rswrapper.List
+dict        |  PyDict     |  rustypy.rswrapper.Dict
+tuple       |  PyTuple    |  rustypy.rswrapper.Tuple
 
 HashMap keys have several bounds (need to implement Hash and Eq traits), the supported types by rustypy can be found in the Rust crate [documentation](https://iduartgomez.github.io/rustypy/).
 
