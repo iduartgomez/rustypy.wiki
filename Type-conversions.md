@@ -2,7 +2,7 @@
 
 You can use the provided type definitions in `rustypy.rswrapper` submodule to compose compounded types. This are the primitive types conversions:
 
-Python      |     Rust    |    Type Hint in Python
+Python      |  Rust       |    Type Hint in Python
 ------------|-------------|--------------------------
 int         |  c_long     |  int
 float       |  c_double   |  float, rustypy.rswrapper.Double
@@ -11,7 +11,7 @@ bool        |  bool       |  bool
 
 Container types supported:
 
-Python      |     Rust    |    Type Hint in Python
+Python      |  Rust       |    Type Hint in Python
 ------------|-------------|--------------------------
 list        |  Vec        |  rustypy.rswrapper.List
 dict        |  HashMap    |  rustypy.rswrapper.Dict
@@ -66,12 +66,14 @@ use rustypy::{PyTuple, PyString, PyBool, PyDict, PyArg};
 ```
 Return types in Python from Rust:
 
-Python      |     Rust
-------------|-------------
-int         |  i64, i32, i16, i8, u32, u16, u8
-float       |  f64, f32
-string      |  PyString
-bool        |  PyBool
+Python      |  Rust                             |  Type Hint in Python
+------------|-----------------------------------|--------------------------------------
+int         |  i64, i32, i16, i8, u32, u16, u8  |  int
+int         |  u64                              |  rustypy.rswrapper.UnsignedLongLong  
+float       |  f64                              |  float, rustypy.rswarpper.Double
+float       |  f32                              |  rustypy.rswrapper.Float
+string      |  PyString                         |  str
+bool        |  PyBool                           |  bool
 
 float defaults to double precision, but you can use normal float types too if you specify it in Python:
 ```
@@ -84,7 +86,7 @@ Ints default to i64 when returned from Rust but you can use any type supported b
 
 Container types supported:
 
-Python      |     Rust    |    Type Hint in Python
+Python      |  Rust       |    Type Hint in Python
 ------------|-------------|--------------------------
 list        |  PyList     |  rustypy.rswrapper.List
 dict        |  PyDict     |  rustypy.rswrapper.Dict
