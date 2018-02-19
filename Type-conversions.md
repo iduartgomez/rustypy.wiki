@@ -15,7 +15,7 @@ Python      |  Rust       |    Type Hint in Python
 ------------|-------------|--------------------------
 list        |  Vec        |  rustypy.rswrapper.List
 dict        |  HashMap    |  rustypy.rswrapper.Dict
-tuple       |  tuple      |  rustypy.rswrapper.Tuple
+tuple       |  ()         |  rustypy.rswrapper.Tuple
 
 Any other type will be extracted as a PyObject and left to the client to
 manage. You can leverage this to use generics.
@@ -70,7 +70,7 @@ Python      |  Rust                             |  Type Hint in Python
 ------------|-----------------------------------|--------------------------------------
 int         |  i64, i32, i16, i8, u32, u16, u8  |  int
 int         |  u64                              |  rustypy.rswrapper.UnsignedLongLong  
-float       |  f64                              |  float, rustypy.rswarpper.Double
+float       |  f64                              |  float, rustypy.rswrapper.Double
 float       |  f32                              |  rustypy.rswrapper.Float
 string      |  PyString                         |  str
 bool        |  PyBool                           |  bool
